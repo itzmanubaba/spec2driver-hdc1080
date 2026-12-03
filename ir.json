@@ -1,0 +1,183 @@
+{
+  "chip_id": "hdc1080",
+  "part_number": "HDC1080",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x40"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0xFF",
+    "expected_value": "0x1050",
+    "source_page": 16
+  },
+  "registers": [
+    {
+      "name": "TEMPERATURE",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 14,
+      "description": "Temperature measurement output.",
+      "fields": [
+        {
+          "name": "temperature",
+          "msb": 15,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Temperature measurement."
+        }
+      ]
+    },
+    {
+      "name": "HUMIDITY",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 14,
+      "description": "Relative Humidity measurement output.",
+      "fields": [
+        {
+          "name": "relative_humidity",
+          "msb": 15,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Relative Humidity measurement."
+        }
+      ]
+    },
+    {
+      "name": "CONFIGURATION",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x1000",
+      "source_page": 15,
+      "description": "Configuration and status register.",
+      "fields": [
+        {
+          "name": "rst",
+          "msb": 15,
+          "lsb": 15,
+          "access": "WO",
+          "description": "Software reset bit, self clears."
+        },
+        {
+          "name": "heat",
+          "msb": 13,
+          "lsb": 13,
+          "access": "RW",
+          "description": "Heater enable."
+        },
+        {
+          "name": "mode",
+          "msb": 12,
+          "lsb": 12,
+          "access": "RW",
+          "description": "Mode of acquisition."
+        },
+        {
+          "name": "btst",
+          "msb": 11,
+          "lsb": 11,
+          "access": "RO",
+          "description": "Battery status, 1 if battery voltage below 2.8V."
+        },
+        {
+          "name": "tres",
+          "msb": 10,
+          "lsb": 10,
+          "access": "RW",
+          "description": "Temperature measurement resolution."
+        },
+        {
+          "name": "hres",
+          "msb": 9,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Humidity measurement resolution."
+        }
+      ]
+    },
+    {
+      "name": "SERIAL_ID_0",
+      "address": "0xFB",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 15,
+      "description": "First 2 bytes of the serial ID of the part.",
+      "fields": []
+    },
+    {
+      "name": "SERIAL_ID_1",
+      "address": "0xFC",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 15,
+      "description": "Mid 2 bytes of the serial ID of the part.",
+      "fields": []
+    },
+    {
+      "name": "SERIAL_ID_2",
+      "address": "0xFD",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 15,
+      "description": "Last byte of the serial ID of the part.",
+      "fields": [
+        {
+          "name": "serial_id",
+          "msb": 15,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Device Serial Number bits from 8 to 0."
+        }
+      ]
+    },
+    {
+      "name": "MANUFACTURER_ID",
+      "address": "0xFE",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x5449",
+      "source_page": 15,
+      "description": "ID of Texas Instruments.",
+      "fields": []
+    },
+    {
+      "name": "DEVICE_ID",
+      "address": "0xFF",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x1050",
+      "source_page": 16,
+      "description": "ID of the device.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0xFF",
+      "value": "0x1050",
+      "source_page": 16
+    },
+    {
+      "op": "write",
+      "register_address": "0x02",
+      "value": "0x1000",
+      "source_page": 11
+    }
+  ]
+}
